@@ -22,6 +22,6 @@ run{
         dis.setObjNudge("tile%tileNum%.point", "bottom"); // 없으면 판정 포함 58000개가 꼬임
         opx.setObjGlow("tile%tileNum%", 0.6, true);
         dis.setLink("tile%tileNum%", "tile%tileNum%.point");
-        dis.moveObj("tile%tileNum%") to [-9 * dis.displayX / 16 + (tileNum * dis.displayX/8), dis.displayY / 2 - 10] for 0;
+        dis.moveObj("tile%tileNum%") to [-9 * dis.displayX / 16 + (tileNum * dis.displayX/8), dis.displayY / 2 - 10] for 0; // 버그발견
     }
 }
