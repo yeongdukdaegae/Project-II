@@ -1,0 +1,27 @@
+Use jawbreaker call jaw;
+use DisPlayer call dis;
+use Canvas call can;
+use Magellan call mag;
+use optix call opx;
+
+var int call tileNum = 0;
+
+run{
+    can.BelongScene("gamePlay");
+    dis.setDisplay();
+    dis.setDisplayColor("#000000");
+    dis.setResol(0);
+    dis.setupObject();
+    loop [tileNum < 8]{ // 타일 "생성기" 세팅
+        tileNum  = tileNum + 1;
+        dis.setObject([-9 * dis.displayX / 16 + (tileNum * dis.displayX/8), 0], "tile%tileNum%", [dis.displayX / 9, dis.displayX / 4.5], "#ffffff"); // 타일 껍데기
+        mag.setObjTexture("tile%tileNum%", "tileNormal", [0, 0], [16, 32]);
+        dis.setObjAlpha("tile%tileNum%", 128);
+        dis.setPoint([-9 * dis.displayX / 16 + (tileNum * dis.displayX/8), (-7 * dis.displayX / 72)], "tile%tileNum%.point"); // 판정 포인트
+        dis.setObjNudge("tile%tileNum%", "bottom");
+        dis.setObjNudge("tile%tileNum%.point", "bottom"); // 없으면 판정 포함 58000개가 꼬임
+        opx.setObjGlow("tile%tileNum%", 0.6, true);
+        dis.setLink("tile%tileNum%", "tile%tileNum%.point");
+        dis.moveObj("tile%tileNum%") to [-9 * dis.displayX / 16 + (tileNum * dis.displayX/8), dis.displayY / 2 - 10] for 0;
+    }
+}
