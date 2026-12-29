@@ -1,5 +1,8 @@
 Use jawbreaker call jaw;
 
+var public compound call notes;
+
 run{
-    
+    print(0);
 }
+

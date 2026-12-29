@@ -1,0 +1,16 @@
+Lib id noteCounter;
+Use jawbreaker call jaw;
+
+var int call singleNoteCount;
+
+func noteCounter(){
+    loop{
+        wait(60000/bpm);
+        singleNoteCount = singleNoteCount + 1;
+        log(singleNoteCount);
+    }
+}
+
+func waitNote(){
+    wait(60000/bpm);
+}

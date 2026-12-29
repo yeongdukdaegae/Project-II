@@ -4,9 +4,11 @@ use Canvas call can;
 use Magellan call mag;
 use optix call opx;
 Use soundMaster call sou;
+Use noteCounter call noc;
 
 var int call tileNum = 0;
-var int call songID; // 추후 이사 예장
+var public int call songID; // 추후 이사 예장
+var public int call bpm;
 
 run{
     can.BelongScene("gamePlay");
@@ -15,6 +17,7 @@ run{
     dis.setResol(0);
     dis.setupObject();
     sou.setSpeaker("mainSpeaker");
+    songID = 1;
     loop [tileNum < 8]{ // 타일 "생성기" 세팅
         tileNum  = tileNum + 1;
         dis.setObject([-9 * dis.displayX / 16 + (tileNum * dis.displayX/8), 0], "tile%tileNum%", [dis.displayX / 9, dis.displayX / 4.5], "#ffffff"); // 타일 껍데기
@@ -29,5 +32,9 @@ run{
     }
     wait(2000); // 곡 많아지면 아마도? 알고리즘 바꿔여함
     sou.setVol("mainSpeaker", 50);
-    sou.playSfx("mainSpeaker", "song1", 0);
+    sou.playSfx("mainSpeaker", "song%songID%", 0);
+    bpm = songList[songID];
+    noc.noteCounter(); // 박자 카운팅
+    log(bpm); // 노래 박자 --> 중요
+    setup("assets/codes/playScreen/tileGen.jb");
 }

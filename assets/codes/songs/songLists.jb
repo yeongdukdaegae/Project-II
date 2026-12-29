@@ -5,6 +5,8 @@ Use DisPlayer call dis;
 var public list call songList;
 
 run{
-    mag.importFile("assets/songs/TakeMeOut.mp3") save as ("song1"); // 노래 임포팅
+    print("전 " + (jaw.nowSecond * 1000 + jaw.nowMilli));
+    mag.importFile("assets/songs/TakeMeOut.mp3") save as ("song1");
+    print("후 " + (jaw.nowSecond * 1000 + jaw.nowMilli));
     songList = [90];
 }
