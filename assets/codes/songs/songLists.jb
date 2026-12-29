@@ -1,8 +1,10 @@
 Use jawbreaker call jaw;
 Use Magellan call mag;
+Use DisPlayer call dis;
 
 var public list call songList;
 
 run{
-    mag.importFile("assets/songs/TakeMeOut.mp3") save as ("song1");
+    mag.importFile("assets/songs/TakeMeOut.mp3") save as ("song1"); // 노래 임포팅
+    songList = [90];
 }
