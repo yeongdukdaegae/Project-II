@@ -11,9 +11,9 @@ run{
     dis.setDisplayColor("#000000");
     can.setUpScene();
     mag.importFile("assets/sprites/tile_normal.png") save as ("tileNormal"); // 기본 타일(아무 효과 없는 타일) // 이하 여기부터 파일임포트존
-    mag.importFile("assets/songs/Omi - Take Me Out Feat. Kasane Teto.mp3") save as ("takeMeOut");
     mag.setasTexture("tileNormal", [0, 0], [16, 4]) save as ("tileBase");
     can.setScene("gamePlay"); // 메뉴 시스템 생기면 이 명령어는 조질 것
     setup("assets/codes/gamePlay.jb");
+    setup("assets/codes/songs/songLists.jb");
     can.sendtoScene("gamePlay"); // 메뉴 생기면 이거 menu로 변경해야함
 }
